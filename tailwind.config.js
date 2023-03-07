@@ -18,11 +18,12 @@ module.exports = {
     },
 
     colors: {
-      "primary": "#C60303",
-      "secondary": "#DCAF06",
+      primary: "#C60303",
+      secondary: "#DCAF06",
 
       "dark": {
-        DEFAULT: "#121212"
+        DEFAULT: "#121212",
+        footer: "#0B0B0B"
       },
 
       "neutral": {
