@@ -1,13 +1,14 @@
 import { Component } from "@lib/types";
 import { tw } from "typewind";
+import { SidebarSection } from "./sidebar-section";
 import { SidebarProps } from "./sidebar.type";
 
 export const Sidebar: Component<SidebarProps> = ({ children, categories }) => {
   return (
-    <div>
-      <nav>
+    <div className={tw.grid.grid_cols_["240px_1rem"]}>
+      <nav className={tw.grid.gap_6}>
         {categories.map((category, i) => (
-          <p key={i} className={tw.uppercase.font_medium.text_neutral_200.tracking_wider.text_xs}>{category.title}</p>
+          <SidebarSection key={i} category={category} />
         ))}
       </nav>
       {children}

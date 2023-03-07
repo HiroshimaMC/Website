@@ -13,3 +13,16 @@ export type SidebarCategoryLink = {
 export type SidebarProps = PropsWithChildren & {
   categories: SidebarCategory[];
 };
+
+export type SidebarCategoryProps = {
+  category: SidebarCategory;
+};
+
+export type SidebarLinkProps = {
+  link: SidebarCategoryLink;
+};
+
+export type SidebarCategoryStorage = {
+  id: string;
+  state: boolean;
+};
