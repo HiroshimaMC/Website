@@ -21,15 +21,18 @@ module.exports = {
       primary: "#C60303",
       secondary: "#DCAF06",
 
-      "dark": {
+      dark: {
         DEFAULT: "#121212",
         footer: "#0B0B0B"
       },
 
-      "neutral": {
+      neutral: {
         DEFAULT: "#FFFFFF",
-        100: "#C1C1C1"
-      }
+        100: "#C4C4C4",
+        200: "#9B9B9B"
+      },
+
+      link: "#009EFF"
     },
 
     fontFamily: {
