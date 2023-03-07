@@ -2,8 +2,8 @@ import { NavbarLink } from "./navbar.type";
 
 export const links: NavbarLink[] = [
   {
-    name: "Forum",
-    href: "/forum",
+    name: "Vote",
+    href: "/vote",
     position: "left"
   },
   {
@@ -17,8 +17,8 @@ export const links: NavbarLink[] = [
     position: "left"
   },
   {
-    name: "News",
-    href: "/news",
+    name: "Discord",
+    href: "/discord",
     position: "right"
   },
   {

@@ -35,7 +35,7 @@ export const Navbar = (): ReactElement => {
           [tw.max_h_96]: isOpen
         }
       )}>
-        <ul className={tw.container.pb_4.grid.gap_2.text_center.overflow_y_hidden}>
+        <ul className={tw.container.pb_4.grid.gap_2.overflow_y_hidden}>
           {links.map((link, i) => (
             <NavbarLink link={link} key={i} />
           ))}
@@ -48,12 +48,12 @@ export const Navbar = (): ReactElement => {
 
   return (
     <nav className={tw.shadow_md.hidden.lg(tw.block)}>
-      <ul className={tw.container.grid.grid_cols_7.items_center.py_4}>
+      <ul className={tw.container.grid.grid_cols_7.justify_center.items_center.py_4}>
         {getLinks()[0].map((link, i) => (
           <NavbarLink link={link} key={i} />
         ))}
 
-        <Link href="/" className={tw.w_fit}>
+        <Link href="/" className={tw.w_fit.mx_auto}>
           <Image src="/images/logo.png" alt="Hiroshima Icon" width={60} height={60} />
         </Link>
 
