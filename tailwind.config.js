@@ -23,6 +23,7 @@ module.exports = {
 
       dark: {
         DEFAULT: "#121212",
+        100: "#1E1E1E",
         footer: "#0B0B0B"
       },
 
