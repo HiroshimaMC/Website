@@ -18,7 +18,10 @@ module.exports = {
     },
 
     colors: {
-      primary: "#C60303",
+      primary: {
+        DEFAULT: "#C60303",
+        transluicid: "rgba(198, 3, 3, .65)"
+      },
       secondary: "#DCAF06",
 
       dark: {
