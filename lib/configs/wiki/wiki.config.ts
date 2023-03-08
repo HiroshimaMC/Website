@@ -1,4 +1,7 @@
 import { SidebarCategory } from "@lib/components/navigation/sidebar";
+import { getWikiConfig } from "./wiki.util";
+
+export const categories = getWikiConfig();
 
 export const articles: SidebarCategory[] = [
   {
