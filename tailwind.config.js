@@ -22,8 +22,8 @@ module.exports = {
       secondary: "#DCAF06",
 
       dark: {
-        DEFAULT: "#121212",
-        100: "#1E1E1E",
+        DEFAULT: "#0E0E0E",
+        100: "#181818",
         footer: "#0B0B0B"
       },
 
