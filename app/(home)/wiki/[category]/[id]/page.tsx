@@ -1,3 +1,4 @@
+import { Markdown } from "@lib/components/container/markdown";
 import { getWikiArticle } from "@lib/configs/wiki/wiki.util";
 import { ReactElement } from "react";
 import { tw } from "typewind";
@@ -8,7 +9,9 @@ const WikiArticlePage = ({ params }: ArticleProps): ReactElement => {
 
   return (
     <div>
-      <h1 className={tw.text_center.text_neutral_100.uppercase.italic.tracking_wider.font_extrabold.text_5xl}>{article.name}</h1>
+      <h1 className={tw.text_center.text_neutral_100.uppercase.italic.tracking_wider.font_extrabold.text_5xl.mb_10}>{article.name}</h1>
+
+      <Markdown source={article.content} />
     </div>
   );
 };
