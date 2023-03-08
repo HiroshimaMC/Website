@@ -5,8 +5,8 @@ import { SidebarProps } from "./sidebar.type";
 
 export const Sidebar: Component<SidebarProps> = ({ children, categories }) => {
   return (
-    <div className={tw.grid.grid_cols_["240px_1fr"]}>
-      <nav className={tw.grid.gap_6}>
+    <div className={tw.grid.grid_cols_["240px_1fr"].gap_20}>
+      <nav className={tw.flex.flex_col.gap_6}>
         {categories.map((category, i) => (
           <SidebarSection key={i} category={category} />
         ))}
