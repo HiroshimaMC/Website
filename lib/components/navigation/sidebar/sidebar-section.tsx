@@ -44,7 +44,7 @@ export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) =>
         tw.transition_["max-height"].duration_500,
         {
           [tw.max_h_0]: !isOpen(categoryId),
-          [tw.max_h_["100vh"]]: isOpen(categoryId)
+          [tw.max_h_96]: isOpen(categoryId)
         }
       )}>
         {category.links.map((link, i) => (
