@@ -2,6 +2,7 @@ import { PropsWithChildren } from "react";
 
 export type SidebarCategory = {
   title: string;
+  url?: string;
   links: SidebarCategoryLink[];
 };
 

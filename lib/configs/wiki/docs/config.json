@@ -1,0 +1,3 @@
+{
+    "order": ["blocks", "items", "tools", "armors", "jobs"]
+}

@@ -1,8 +1,11 @@
 import { ReactElement } from "react";
+import { tw } from "typewind";
 
-const WikiPage = (): ReactElement => {
+const WikiPage = async(): Promise<ReactElement> => {
+
   return (
-    <div></div>
+    <div className={tw.text_neutral}>
+    </div>
   );
 };
 
