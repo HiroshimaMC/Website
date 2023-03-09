@@ -7,7 +7,6 @@ import { MarkdownElementProps } from "./markdown.util";
 export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, element }) => {
   if (parent) {
     if (parent.type === "heading" && element.type === "text") {
-      console.log(parent.depth);
       if (parent.depth === 1) {
         return <h1 className={clsx(
           tw.relative.font_semibold.text_neutral_100.uppercase.text_2xl.mb_2.mt_14,
@@ -81,7 +80,7 @@ export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, eleme
       )}
 
       {element.type === "paragraph" && (
-        <p className={tw.text_neutral_200.mb_3}>
+        <p className={tw.text_neutral_200.mb_3.text_justify}>
           {element.children.map((child, i) => (
             <MarkdownElement key={i} parent={element} element={child} />
           ))}
