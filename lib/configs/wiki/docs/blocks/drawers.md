@@ -8,7 +8,7 @@ Les drawers sont des moyens de stockage transportables d'une grande capacité ! 
 # Utilisation
 Une fois posé, un drawer peut être utilisé tout simplement en interagissant avec en utilisant l'objet souhaité. Interagissez avec un drawer pour y ajouter des objets et faites de même tout en étant accroupi pour en retirer.
 
-Vous souhaitez transporter vos drawers . Sellez-le avec du ruban adhésif et cassez-le pour le récupérer.
+Vous souhaitez transporter vos drawers ? Sellez-le avec du ruban adhésif et cassez-le pour le récupérer.
 
 ## Drawer basique
 > Une capacité de 1'000 objets
