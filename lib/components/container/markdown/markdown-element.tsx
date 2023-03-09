@@ -5,18 +5,22 @@ import { tw } from "typewind";
 import { MarkdownElementProps } from "./markdown.util";
 
 export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, element }) => {
-  console.log(parent?.type, element.type);
   if (parent) {
     if (parent.type === "heading" && element.type === "text") {
+      console.log(parent.depth);
       if (parent.depth === 1) {
         return <h1 className={clsx(
           tw.relative.font_semibold.text_neutral_100.uppercase.text_2xl.mb_2.mt_14,
           tw.after(tw.absolute.content_[""].h_["3px"].w_10.rounded_md.bg_primary.left_0.bottom_0)
         )}>{element.value}</h1>;
-      } else {
-        return <h1 className={clsx(
+      } else if (parent.depth === 2) {
+        return <h2 className={clsx(
           tw.relative.font_semibold.text_neutral_100.uppercase.text_xl.mb_2.mt_14
-        )}>{element.value}</h1>;
+        )}>{element.value}</h2>;
+      } else {
+        return <h3 className={clsx(
+          tw.relative.font_medium.text_neutral_100.uppercase.text_lg.mb_2.mt_6
+        )}>{element.value}</h3>;
       }
     }
 
@@ -31,7 +35,10 @@ export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, eleme
       } else if (element.type === "emphasis" && element.children[0].type === "text") {
         return <em>{element.children[0].value}</em>;
       } else if (element.type === "link" && element.children[0].type === "text") {
-        <Link href={element.url} target="_blank">{element.children[0].value}</Link>;
+        return <Link href={element.url} target="_blank">{element.children[0].value}</Link>;
+      } else if (element.type === "image") {
+        // eslint-disable-next-line @next/next/no-img-element
+        return <img src={element.url} alt={element.alt ?? ""} className={tw.mx_auto.my_10.w_80} />;
       } else if (element.type === "text") {
         return <>{element.value}</>;
       }
