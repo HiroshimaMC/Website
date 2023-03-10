@@ -12,14 +12,17 @@ export const NavbarLink: Component<NavbarLinkProps> = ({ link, ...props }) => {
   delete props.href;
 
   return (
-    <li className={tw.text_center}>
+    <li className={clsx(
+      tw.w_full
+    )}>
       <Link href={link.href} {...props} className={clsx(
-        tw.text_neutral_100.text_lg.font_semibold,
+        tw.flex.text_neutral_100.text_lg.font_semibold.py_1.px_2.rounded_md.w_full,
         tw.transition_colors.duration_200,
-        tw.hover(tw.text_secondary),
+        tw.lg(tw.justify_center.bg_transparent),
+        tw.hover(tw.text_secondary.bg_dark_100.lg(tw.bg_transparent)),
 
         {
-          [tw.text_secondary]: pathname === link.href
+          [tw.text_secondary.bg_dark_100]: pathname === link.href
         },
 
         props.className
