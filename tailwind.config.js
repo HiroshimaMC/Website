@@ -32,6 +32,7 @@ module.exports = {
         light: "#DE3535",
         transluicid: "rgba(198, 3, 3, .65)"
       },
+
       secondary: "#DCAF06",
 
       dark: {
@@ -45,6 +46,8 @@ module.exports = {
         100: "#C4C4C4",
         200: "#9B9B9B"
       },
+
+      success: "#35E700",
 
       link: "#009EFF"
     },

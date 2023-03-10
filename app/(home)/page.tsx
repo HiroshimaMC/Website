@@ -2,6 +2,7 @@ import { ReactElement } from "react";
 import Image from "next/image";
 import { tw } from "typewind";
 import { JoinServerSection } from "./join-server.section";
+import { ServerInfosSection } from "./server-infos.section";
 
 const Home = (): ReactElement => {
   return (
@@ -15,6 +16,8 @@ const Home = (): ReactElement => {
 
         <div className={tw.absolute.z_40.container.top_10.left_0.right_0}>
           <JoinServerSection />
+          {/* @ts-expect-error Async Server Component */}
+          <ServerInfosSection />
         </div>
       </div>
     </div>
