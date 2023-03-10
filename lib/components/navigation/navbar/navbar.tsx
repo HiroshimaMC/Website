@@ -17,7 +17,7 @@ export const Navbar = (): ReactElement => {
   const matches = useMediaQuery("(max-width: 1029px)");
 
   if (!isDomLoaded) return (
-    <nav className={tw.shadow_md.mb_10}>
+    <nav className={tw.shadow_md.relative}>
       <div className={tw.container.py_2}>
         <Link href="/" className={tw.w_fit.mx_auto}>
           <Image src="/images/logo.png" alt="Hiroshima Icon" width={60} height={60} />
@@ -27,7 +27,7 @@ export const Navbar = (): ReactElement => {
   );
 
   if (matches) return (
-    <nav className={tw.shadow_md.mb_10}>
+    <nav className={tw.shadow_md.relative}>
       <div className={tw.container.py_2.flex.items_center.justify_between}>
         <Link href="/" className={tw.w_fit}>
           <Image src="/images/logo.png" alt="Hiroshima Icon" width={50} height={50} />
@@ -55,7 +55,7 @@ export const Navbar = (): ReactElement => {
   );
 
   return (
-    <nav className={tw.shadow_md.mb_10.hidden.lg(tw.block)}>
+    <nav className={tw.relative.shadow_md.hidden.lg(tw.block)}>
       <ul className={tw.container.grid.grid_cols_7.justify_center.items_center.py_4}>
         {getLinks()[0].map((link, i) => (
           <NavbarLink link={link} key={i} />
