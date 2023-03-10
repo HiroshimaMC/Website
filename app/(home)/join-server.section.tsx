@@ -22,8 +22,6 @@ export const JoinServerSection = (): ReactElement => {
           onClick={() => navigator.clipboard.writeText("play.mcpe.fr")}
         >play.mcpe.fr</p>
       </div>
-
-      <p onClick={() => navigator.clipboard.writeText("play.mcpe.fr")}>play.mcpe.fr</p>
     </div>
   );
 };
