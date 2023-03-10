@@ -9,7 +9,7 @@ const RootLayout = ({ children }: { children: ReactNode }): ReactElement => {
   return (
     <html lang="fr">
       <body className={tw.relative.min_h_screen.bg_dark}>
-        <div className={tw.lg(tw.pb_72)}>
+        <div className={tw.pb_10.lg(tw.pb_72)}>
           {children}
         </div>
         <Footer />
