@@ -9,7 +9,7 @@ const Home = (): ReactElement => {
     <div className={tw.relative}>
       <div className={tw.bg_header.pt_36.relative}>
         <div className={tw.bg_gradient_to_b.from_transparent.to_dark.absolute.top_0.left_0.w_full.h_full} />
-        <div className={tw.bg_dark.opacity_80.absolute.top_0.left_0.w_full.h_full} />
+        <div className={tw.bg_dark.opacity_90.absolute.top_0.left_0.w_full.h_full} />
 
         <div className={tw.relative.container}>
           <JoinServerSection />
