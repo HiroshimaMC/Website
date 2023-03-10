@@ -2,25 +2,14 @@ import { Component } from "@lib/types";
 import clsx from "clsx";
 import Link from "next/link";
 import { tw } from "typewind";
+import { MDHeader } from "./elements/md-header";
+import { MDParagraph } from "./elements/md-paragraph";
 import { MarkdownElementProps } from "./markdown.util";
 
 export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, element }) => {
   if (parent) {
     if (parent.type === "heading" && element.type === "text") {
-      if (parent.depth === 1) {
-        return <h1 className={clsx(
-          tw.relative.font_semibold.text_neutral_100.uppercase.text_2xl.mb_2.mt_14,
-          tw.after(tw.absolute.content_[""].h_["3px"].w_10.rounded_md.bg_primary.left_0.bottom_0)
-        )}>{element.value}</h1>;
-      } else if (parent.depth === 2) {
-        return <h2 className={clsx(
-          tw.relative.font_semibold.text_neutral_100.uppercase.text_xl.mb_2.mt_14
-        )}>{element.value}</h2>;
-      } else {
-        return <h3 className={clsx(
-          tw.relative.font_medium.text_neutral_100.uppercase.text_lg.mb_2.mt_6
-        )}>{element.value}</h3>;
-      }
+      return <MDHeader depth={parent.depth}>{element.value}</MDHeader>;
     }
 
     if (parent.type === "blockquote" && element.type === "paragraph" && element.children[0].type === "text") {
@@ -80,11 +69,11 @@ export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, eleme
       )}
 
       {element.type === "paragraph" && (
-        <p className={tw.text_neutral_200.mb_3.text_justify}>
+        <MDParagraph>
           {element.children.map((child, i) => (
             <MarkdownElement key={i} parent={element} element={child} />
           ))}
-        </p>
+        </MDParagraph>
       )}
 
       {element.type === "list" && (
