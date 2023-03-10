@@ -9,8 +9,8 @@ import { tw } from "typewind";
 export const CharitySection = (): ReactElement => {
   return (
     <div className={clsx(
-      tw.grid.grid_cols_1.gap_20.rounded_md.shadow_md.relative,
-      tw.lg(tw.grid_cols_["2fr_1fr"].p_14.border_2.border_dark_100)
+      tw.grid.grid_cols_1.gap_20.relative,
+      tw.lg(tw.grid_cols_["2fr_1fr"].p_14.border_2.border_dark_100.rounded_md.shadow_md)
     )}>
       <div>
         <Heading type="h2">Serveur caritatif</Heading>
