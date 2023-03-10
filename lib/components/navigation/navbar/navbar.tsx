@@ -23,7 +23,7 @@ export const Navbar = (): ReactElement => {
 
   if (!isDomLoaded) return (
     <nav className={clsx(
-      tw.shadow_md.relative.h_20,
+      tw.shadow_md.relative.h_20.z_10,
       {
         [tw.mb_10]: pathname !== "/"
       }
@@ -32,7 +32,7 @@ export const Navbar = (): ReactElement => {
 
   if (matches) return (
     <nav className={clsx(
-      tw.shadow_md.relative,
+      tw.shadow_md.relative.z_10,
       {
         [tw.mb_10]: pathname !== "/"
       }
@@ -65,7 +65,7 @@ export const Navbar = (): ReactElement => {
 
   return (
     <nav className={clsx(
-      tw.relative.shadow_md.hidden.lg(tw.block),
+      tw.relative.shadow_md.hidden.lg(tw.block).z_10,
       {
         [tw.mb_10]: pathname !== "/"
       }
