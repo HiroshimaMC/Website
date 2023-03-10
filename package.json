@@ -11,6 +11,7 @@
     "postinstall": "typewind generate"
   },
   "dependencies": {
+    "@tw-classed/react": "^1.4.2",
     "clsx": "^1.2.1",
     "eslint": "8.35.0",
     "eslint-config-next": "13.2.3",
