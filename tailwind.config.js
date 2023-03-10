@@ -56,7 +56,11 @@ module.exports = {
       "sans": ["Inter", "sans-serif"]
     },
 
-    extend: {}
+    extend: {
+      backgroundImage: {
+        header: "url('/images/header.jpeg')"
+      }
+    }
   },
 
   plugins: []

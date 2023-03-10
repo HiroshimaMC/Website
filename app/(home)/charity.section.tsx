@@ -9,6 +9,8 @@ import { tw } from "typewind";
 export const CharitySection = (): ReactElement => {
   return (
     <div className={clsx(
+      tw.mt_56,
+      tw.lg(tw.mt_72),
       tw.grid.grid_cols_1.gap_20.relative,
       tw.lg(tw.grid_cols_["2fr_1fr"].p_14.border_2.border_dark_100.rounded_md.shadow_md)
     )}>
@@ -16,14 +18,14 @@ export const CharitySection = (): ReactElement => {
         <Heading type="h2">Serveur caritatif</Heading>
 
         <Text>
-            Hiroshima est un serveur à but non lucratif.
-            Tous les surplus de gains sont reversé à une association luttant contre le réchauffement climatique.
-            Nous croyons en une approche transparente et éthique pour offrir
-            à nos joueurs une expérience de jeu de qualité tout en contribuant à un avenir meilleur pour tous.
+          Hiroshima est un serveur à but non lucratif.
+          Tous les surplus de gains sont reversé à une association luttant contre le réchauffement climatique.
+          Nous croyons en une approche transparente et éthique pour offrir
+          à nos joueurs une expérience de jeu de qualité tout en contribuant à un avenir meilleur pour tous.
         </Text>
         <Text>
-            Nous mettons de côté les montants nécessaires à l{"'"}évolution d{"'"}Hiroshima
-            afin de vous proposer des nouveautés le plus fréquement possible.
+          Nous mettons de côté les montants nécessaires à l{"'"}évolution d{"'"}Hiroshima
+          afin de vous proposer des nouveautés le plus fréquement possible.
         </Text>
 
         <LinkButton href="/" size="small" className={tw.mt_6}>Faire un don</LinkButton>

@@ -3,15 +3,11 @@ import { ReactElement } from "react";
 import Image from "next/image";
 import { tw } from "typewind";
 import { LinkButton } from "@lib/components/form/button";
-import clsx from "clsx";
 
 export const JoinServerSection = (): ReactElement => {
   return (
     <div>
-      <div className={clsx(
-        tw.relative.h_32.mt_12,
-        tw.lg(tw.mt_28)
-      )}>
+      <div className={tw.relative.h_32}>
         <Image src="/images/label.png" alt="Hiroshima Label" fill className={tw.object_contain} />
       </div>
 
