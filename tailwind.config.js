@@ -25,8 +25,11 @@ module.exports = {
     },
 
     colors: {
+      transparent: "transparent",
+
       primary: {
         DEFAULT: "#C60303",
+        light: "#DE3535",
         transluicid: "rgba(198, 3, 3, .65)"
       },
       secondary: "#DCAF06",
