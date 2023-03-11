@@ -3,6 +3,7 @@ import { tw } from "typewind";
 import { JoinServerSection } from "./join-server.section";
 import { ServerInfosSection } from "./server-infos.section";
 import { CharitySection } from "./charity.section";
+import { TopVoteSection } from "./top-vote.section";
 
 const Home = (): ReactElement => {
   return (
@@ -13,10 +14,14 @@ const Home = (): ReactElement => {
 
         <div className={tw.relative.container}>
           <JoinServerSection />
+
           {/* @ts-expect-error Async Server Component */}
           <ServerInfosSection />
 
           <CharitySection />
+
+          {/* @ts-expect-error Async Server Component */}
+          <TopVoteSection />
         </div>
       </div>
 
