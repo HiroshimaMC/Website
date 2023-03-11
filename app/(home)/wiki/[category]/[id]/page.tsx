@@ -1,11 +1,15 @@
 import { Markdown } from "@lib/components/container/markdown";
 import { getWikiArticle } from "@lib/configs/wiki/wiki.util";
+import { notFound } from "next/navigation";
 import { ReactElement } from "react";
 import { tw } from "typewind";
 import { ArticleProps } from "./article.type";
 
-const WikiArticlePage = ({ params }: ArticleProps): ReactElement => {
-  const article = getWikiArticle(params.category, params.id);
+export const revalidate = 200;
+
+const WikiArticlePage = async({ params }: ArticleProps): Promise<ReactElement> => {
+  const article = await getWikiArticle(params.category, params.id);
+  if (!article) return notFound();
 
   return (
     <div>

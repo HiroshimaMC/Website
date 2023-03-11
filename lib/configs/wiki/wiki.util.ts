@@ -1,39 +1,62 @@
-import baseConfig from "@lib/configs/wiki/docs/config.json";
 import { SidebarCategory, SidebarCategoryLink } from "@lib/components/navigation/sidebar";
-import { readdirSync, readFileSync } from "fs";
-import { join } from "path";
 import matter from "gray-matter";
-import { WikiArticle } from "./wiki.type";
+import { GithubBlobInfos, GithubRepositoryInfos, GithubRepositoryTree, WikiArticle, WikiConfig } from "./wiki.type";
+import { baseRequest, request } from "@lib/utils/request";
 
-const baseUrl = "./lib/configs/wiki/docs";
+export const getWikiConfig = async(): Promise<SidebarCategory[] | null> => {
 
-export const getWikiConfig = (): SidebarCategory[] => {
   const categories: SidebarCategory[] = [];
 
-  const directories = readdirSync(baseUrl)
-    .filter((dir) => !dir.endsWith(".json"))
-    .sort((a, b) => baseConfig.order.indexOf(a) - baseConfig.order.indexOf(b));
+  const response = await request<WikiConfig>(
+    "GET",
+    "https://raw.githubusercontent.com/HiroshimaMC/Wiki/master/docs/config.json",
+    {
+      headers: {
+        "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`
+      }
+    }
+  );
+  if (!response.success) return null;
 
-  for (const category of directories) {
-    const config = JSON.parse(readFileSync(join(baseUrl, category, "config.json"), { encoding: "utf8" }));
+  let categoriesNames = await getCategories();
+  if (!categoriesNames) return null;
 
-    const children = readdirSync(join(baseUrl, category)).filter((child) => !child.endsWith(".json"));
+  categoriesNames = categoriesNames.sort((a, b) => response.data.order.indexOf(a.path) - response.data.order.indexOf(b.path));
+
+  for (const category of categoriesNames) {
+    const childrenResponse = await request<GithubRepositoryInfos>("GET", category.url, {
+      headers: {
+        "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`
+      }
+    });
+    if (!childrenResponse.success) continue;
+
+    const configTree = childrenResponse.data.tree.find((t) => t.path === "config.json");
+    if (!configTree) continue;
+
+    const configRes = await request<GithubBlobInfos>("GET", configTree.url, {
+      headers: {
+        "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`
+      }
+    });
+    if (!configRes.success) continue;
 
     const links: SidebarCategoryLink[] = [];
-    for (const child of children) {
-      const content = readFileSync(join(baseUrl, category, child), { encoding: "utf-8" });
-      const data = matter(content).data;
+    for (const child of childrenResponse.data.tree) {
+      if (child.path.endsWith(".json")) continue;
 
-      const name = child.replace(".md", "");
+      const name = child.path.replace(".md", "");
       links.push({
-        name: data.title,
-        href: `/${category}/${name}`
+        name,
+        href: `/${category.path}/${name}`
       });
     }
 
+    const configData = JSON.parse(Buffer.from(configRes.data.content, "base64").toString("utf-8"));
+
     categories.push({
-      title: config.name,
-      url: category,
+      title: configData.name,
+      url: category.path,
       links
     });
   }
@@ -41,12 +64,35 @@ export const getWikiConfig = (): SidebarCategory[] => {
   return categories;
 };
 
-export const getWikiArticle = (category: string, id: string): WikiArticle => {
-  const content = readFileSync(join(baseUrl, category, `${id}.md`), { encoding: "utf-8" });
-  const file = matter(content);
+export const getWikiArticle = async(category: string, id: string): Promise<WikiArticle | null> => {
+  const link = "https://raw.githubusercontent.com/HiroshimaMC/Wiki/master/docs";
+
+  const response = await baseRequest("GET", `${link}/${category}/${id}.md`, {
+    headers: {
+      "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`
+    }
+  });
+
+  if (!response.success) return null;
+
+  const file = matter(response.data);
 
   return {
     name: file.data.title,
     content: file.content
   };
+};
+
+export const getCategories = async(): Promise<GithubRepositoryTree[] | null> => {
+  const response = await request<GithubRepositoryInfos>("GET", "https://api.github.com/repos/HiroshimaMC/Wiki/git/trees/master");
+  if (!response.success) return null;
+
+  const docs = response.data.tree.find((t) => t.path === "docs");
+  if (!docs) return null;
+
+  const categoriesResponse = await request<GithubRepositoryInfos>("GET", docs.url);
+  if (!categoriesResponse.success) return null;
+
+  return categoriesResponse.data.tree
+    .filter((t) => !t.path.endsWith(".json"));
 };
