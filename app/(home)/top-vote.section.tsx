@@ -67,51 +67,9 @@ const Podium = ({ voters }: { voters: Voters[] }): ReactElement => {
         tw.flex.items_end.mb_10.justify_between,
         tw.lg(tw.justify_around)
       )}>
-        <div>
-          <div className={clsx(
-            tw.relative.w_28.h_28.flex.items_center.justify_center,
-            tw.lg(tw.w_40.h_40)
-          )}>
-            <Image src="/images/podium/silver-medal.png" alt="Silver medla" fill className={tw.object_contain} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://mc-heads.net/avatar/MHF_Steve" alt="Player head" className={clsx(
-              tw.rounded_md.absolute.h_8.w_8.mt_4,
-              tw.lg(tw.h_12.w_12)
-            )} />
-          </div>
-          <p className={tw.text_neutral_100.text_center.font_medium.text_lg}>{voters[1].nickname ?? "-"}</p>
-          <p className={tw.text_neutral_200.text_center.uppercase.text_xs.font_medium}>{voters[1].votes ? `A voté ${voters[1].votes} fois` : "-"}</p>
-        </div>
-        <div>
-          <div className={clsx(
-            tw.relative.w_28.h_28.flex.items_center.justify_center.mb_4,
-            tw.lg(tw.w_40.h_40.mb_6)
-          )}>
-            <Image src="/images/podium/gold-medal.png" alt="Gold medla" fill className={tw.object_contain} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://mc-heads.net/avatar/MHF_Steve" alt="Player head" className={clsx(
-              tw.rounded_md.absolute.h_8.w_8.mt_4,
-              tw.lg(tw.h_12.w_12)
-            )} />
-          </div>
-          <p className={tw.text_neutral_100.text_center.font_medium.text_lg}>{voters[0].nickname ?? "-"}</p>
-          <p className={tw.text_neutral_200.text_center.uppercase.text_xs.font_medium}>{voters[0].votes ? `A voté ${voters[0].votes} fois` : "-"}</p>
-        </div>
-        <div>
-          <div className={clsx(
-            tw.relative.w_28.h_28.flex.items_center.justify_center,
-            tw.lg(tw.w_40.h_40)
-          )}>
-            <Image src="/images/podium/bronze-medal.png" alt="Bronze medla" fill className={tw.object_contain} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://mc-heads.net/avatar/MHF_Steve" alt="Player head" className={clsx(
-              tw.rounded_md.absolute.h_8.w_8.mt_4,
-              tw.lg(tw.h_12.w_12)
-            )} />
-          </div>
-          <p className={tw.text_neutral_100.text_center.font_medium.text_lg}>{voters[2].nickname ?? "-"}</p>
-          <p className={tw.text_neutral_200.text_center.uppercase.text_xs.font_medium}>{voters[2].votes ? `A voté ${voters[2].votes} fois` : "-"}</p>
-        </div>
+        <Rank voter={voters[1]} rank={1} />
+        <Rank voter={voters[0]} rank={0} />
+        <Rank voter={voters[2]} rank={2} />
       </div>
 
       <div className={clsx(
@@ -130,6 +88,35 @@ const Podium = ({ voters }: { voters: Voters[] }): ReactElement => {
           </div>
         ))}
       </div>
+    </div>
+  );
+};
+
+const Rank = ({ voter, rank }: { voter: Voters | undefined, rank: number }): ReactElement => {
+  const image = [
+    "/images/podium/gold-medal.png",
+    "/images/podium/silver-medal.png",
+    "/images/podium/bronze-medal.png"
+  ];
+
+  return (
+    <div>
+      <div className={clsx(
+        tw.relative.w_28.h_28.flex.items_center.justify_center,
+        tw.lg(tw.w_40.h_40),
+        {
+          [tw.mb_3.lg(tw.mb_6)]: rank === 0
+        }
+      )}>
+        <Image src={image[rank]} alt="Medal" fill className={tw.object_contain} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="https://mc-heads.net/avatar/MHF_Steve" alt="Player head" className={clsx(
+          tw.rounded_md.absolute.h_8.w_8.mt_4,
+          tw.lg(tw.h_12.w_12)
+        )} />
+      </div>
+      <p className={tw.text_neutral_100.text_center.font_medium.text_lg}>{voter?.nickname ?? "-"}</p>
+      <p className={tw.text_neutral_200.text_center.uppercase.text_xs.font_medium}>{voter ? `A voté ${voter.votes} fois` : "-"}</p>
     </div>
   );
 };
