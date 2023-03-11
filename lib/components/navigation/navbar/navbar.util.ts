@@ -2,7 +2,7 @@ import { NavbarLink } from "./navbar.type";
 
 export const links: NavbarLink[] = [
   {
-    name: "Vote",
+    name: "Voter",
     href: "/vote",
     position: "left"
   },
@@ -14,18 +14,18 @@ export const links: NavbarLink[] = [
   {
     name: "Wiki",
     href: "/wiki",
-    position: "left"
+    position: "right"
   },
   {
     name: "Discord",
     href: "/discord",
     position: "right"
-  },
-  {
-    name: "Classement",
-    href: "/ranking",
-    position: "right"
   }
+  // {
+  //   name: "Classement",
+  //   href: "/ranking",
+  //   position: "right"
+  // }
 ];
 
 export const getLinks = (): [NavbarLink[], NavbarLink[]] => {

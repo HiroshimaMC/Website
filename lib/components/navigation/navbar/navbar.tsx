@@ -56,8 +56,6 @@ export const Navbar = (): ReactElement => {
           {links.map((link, i) => (
             <NavbarLink link={link} key={i} />
           ))}
-
-          <NavbarLoginLink />
         </ul>
       </div>
     </nav>
@@ -70,7 +68,7 @@ export const Navbar = (): ReactElement => {
         [tw.mb_10]: pathname !== "/"
       }
     )}>
-      <ul className={tw.container.grid.grid_cols_7.justify_center.items_center.h_20}>
+      <ul className={tw.container.grid.grid_cols_5.max_w_5xl.justify_center.items_center.h_20}>
         {getLinks()[0].map((link, i) => (
           <NavbarLink link={link} key={i} />
         ))}
@@ -82,8 +80,6 @@ export const Navbar = (): ReactElement => {
         {getLinks()[1].map((link, i) => (
           <NavbarLink link={link} key={i} />
         ))}
-
-        <NavbarLoginLink />
       </ul>
     </nav>
   );
