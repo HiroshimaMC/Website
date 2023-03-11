@@ -13,27 +13,27 @@ Vous souhaitez transporter vos drawers ? Sellez-le avec du ruban adhésif et cas
 ## Drawer basique
 > Une capacité de 1'000 objets
 
-### Craft
+### Fabrication
 
-![BasicCraft](/images/empty-crafting-grid.png)
+![Craft](/images/empty-crafting-grid.png)
 
 ## Drawer en diamant
 > Une capacité de 5'000 objets
 
-### Craft
+### Fabrication
 
-![BasicCraft](/images/empty-crafting-grid.png)
+![Craft](/images/empty-crafting-grid.png)
 
 ## Drawer en uranium
 > Une capacité de 10'000 objets
 
-### Craft
+### Fabrication
 
-![BasicCraft](/images/empty-crafting-grid.png)
+![Craft](/images/empty-crafting-grid.png)
 
 ## Drawer en radium
 > Une capacité de 20'000 objets
 
-### Craft
+### Fabrication
 
-![BasicCraft](/images/empty-crafting-grid.png)
+![Craft](/images/empty-crafting-grid.png)
