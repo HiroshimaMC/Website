@@ -8,7 +8,7 @@ import { ReactElement } from "react";
 import { tw } from "typewind";
 import { ServerVotes, Voters } from "./home.type";
 
-export const TopVoteSection = async (): Promise<ReactElement> => {
+export const TopVoteSection = async(): Promise<ReactElement> => {
   const response = await request<ServerVotes>(
     "GET",
     "https://minecraftpocket-servers.com/api/",
@@ -16,7 +16,7 @@ export const TopVoteSection = async (): Promise<ReactElement> => {
       query: {
         object: "servers",
         element: "voters",
-        key: process.env.VOTE_TOKEN ?? "",
+        key: process.env.VOTE_TOKEN,
         month: "current",
         format: "json",
         limit: "5"
