@@ -9,7 +9,6 @@ import { useIsDomLoaded } from "@lib/hooks/is-dom-loaded";
 import { getLinks, links } from "./navbar.util";
 import { NavbarLink } from "./navbar-link";
 import { Hamburger } from "../hamburger/hamburger";
-import { NavbarLoginLink } from "./navbar-login-link";
 import { usePathname } from "next/navigation";
 
 export const Navbar = (): ReactElement => {
