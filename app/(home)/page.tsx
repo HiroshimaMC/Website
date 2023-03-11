@@ -19,13 +19,13 @@ const Home = (): ReactElement => {
           <ServerInfosSection />
 
           <CharitySection />
-
-          {/* @ts-expect-error Async Server Component */}
-          <TopVoteSection />
         </div>
       </div>
 
-
+      <div className={tw.container}>
+        {/* @ts-expect-error Async Server Component */}
+        <TopVoteSection />
+      </div>
     </div >
   );
 };
