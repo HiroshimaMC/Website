@@ -29,7 +29,7 @@ export const TopVoteSection = async (): Promise<ReactElement> => {
 
   return (
     <div className={clsx(
-      tw.grid.grid_cols_1.gap_16.mt_20.flex_row_reverse,
+      tw.grid.grid_cols_1.gap_16.mt_48.flex_row_reverse,
       tw.lg(tw.grid_cols_2.mt_60)
     )}>
       <div className={clsx(
