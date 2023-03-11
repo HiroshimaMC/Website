@@ -36,9 +36,9 @@ export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, eleme
           {element.children.map((child, i) => (
             <>
               {child.type === "paragraph" && (
-                <div key={i}>
+                <li key={i}>
                   <MarkdownElement parent={null} element={child} />
-                </div>
+                </li>
               )}
               {child.type === "list" && (
                 <MarkdownElement key={i} parent={null} element={child} />
@@ -77,11 +77,11 @@ export const MarkdownElement: Component<MarkdownElementProps> = ({ parent, eleme
       )}
 
       {element.type === "list" && (
-        <>
+        <ul className={tw.list_disc.text_neutral_200.ml_8}>
           {element.children.map((child, i) => (
             <MarkdownElement key={i} parent={element} element={child} />
           ))}
-        </>
+        </ul>
       )}
     </>
   );
