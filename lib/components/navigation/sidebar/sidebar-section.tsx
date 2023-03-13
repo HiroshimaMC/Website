@@ -38,7 +38,12 @@ export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) =>
 
   return (
     <div>
-      <div className={tw.mb_2.flex.items_center.justify_between.cursor_pointer} onClick={toggle}>
+      <div className={clsx(
+        tw.mb_2.flex.items_center.justify_between,
+        {
+          [tw.cursor_pointer]: category.retractable
+        }
+      )} onClick={toggle}>
         <p className={tw.uppercase.font_bold.text_neutral_200.tracking_wider.text_xs}>{category.title}</p>
         {category.retractable && (
           <MdKeyboardArrowDown className={tw.text_neutral_200.h_4.w_4} />
