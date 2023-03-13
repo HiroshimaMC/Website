@@ -37,15 +37,5 @@ export const categories: SidebarCategory[] = [
         href: "/store/1-categories/4-cartes-cadeau"
       }
     ]
-  },
-  {
-    title: "Autres",
-    retractable: false,
-    links: [
-      {
-        name: "🏖️ Hiro Plus",
-        href: "/store/"
-      }
-    ]
   }
 ];
