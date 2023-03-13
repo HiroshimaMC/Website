@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CreateMemberBody, CreateMemberSchema } from "./create.type";
 
 export const POST = async(request: NextRequest): Promise<NextResponse> => {
-  const body = parseBody<CreateMemberBody>(CreateMemberSchema, request.body);
+  const body = parseBody<CreateMemberBody>(CreateMemberSchema, await request.json());
   if (body instanceof NextResponse) return body;
 
   try {

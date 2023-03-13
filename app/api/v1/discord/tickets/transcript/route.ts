@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { TranscriptTicketsBody, TranscriptTicketsSchema } from "./transcript.type";
 
 export const GET = async(request: NextRequest): Promise<NextResponse> => {
-  const body = parseBody<TranscriptTicketsBody>(TranscriptTicketsSchema, request.body);
+  const body = parseBody<TranscriptTicketsBody>(TranscriptTicketsSchema, await request.json());
   if (body instanceof NextResponse) return body;
 
   const { authorId, content, attachments, channelId, messageId } = body;

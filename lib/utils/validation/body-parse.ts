@@ -6,7 +6,7 @@ import { HttpStatus } from "../http";
 export const parseBody = <T>(schema: ZodObject<any>, body: any): T | NextResponse => {
   try {
     return schema.parse(body) as T;
-  } catch {
+  } catch (e) {
     return new NextResponse(JSON.stringify({ message: "Invalid Body", statusCode: HttpStatus.BAD_REQUEST }), {
       status: HttpStatus.BAD_REQUEST
     });

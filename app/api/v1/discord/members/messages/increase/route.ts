@@ -20,7 +20,7 @@ const addCooldown = (id: string): void => {
 };
 
 export const PATCH = async(request: NextRequest): Promise<NextResponse> => {
-  const body = parseBody<IncreaseMessagesBody>(IncreaseMessagesSchema, request.body);
+  const body = parseBody<IncreaseMessagesBody>(IncreaseMessagesSchema, await request.json());
   if (body instanceof NextResponse) return body;
 
   let gainXp = 0;
