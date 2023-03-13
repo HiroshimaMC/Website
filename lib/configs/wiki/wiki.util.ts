@@ -27,12 +27,13 @@ export const getWikiConfig = (): SidebarCategory[] => {
       const name = child.replace(".md", "");
       links.push({
         name: data.title,
-        href: `/${category}/${name}`
+        href: `/wiki/${category}/${name}`
       });
     }
 
     categories.push({
       title: config.name,
+      retractable: true,
       url: category,
       links
     });

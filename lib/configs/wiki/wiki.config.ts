@@ -6,6 +6,7 @@ export const categories = getWikiConfig();
 export const articles: SidebarCategory[] = [
   {
     title: "Blocs",
+    retractable: true,
     links: [
       {
         name: "Lucky Block",
@@ -31,6 +32,7 @@ export const articles: SidebarCategory[] = [
   },
   {
     title: "Objets",
+    retractable: true,
     links: [
       {
         name: "Ticket de loto",
@@ -56,6 +58,7 @@ export const articles: SidebarCategory[] = [
   },
   {
     title: "Outils",
+    retractable: true,
     links: [
       {
         name: "Epées",
@@ -85,6 +88,7 @@ export const articles: SidebarCategory[] = [
   },
   {
     title: "Armures",
+    retractable: true,
     links: [
       {
         name: "Uranium",
@@ -106,6 +110,7 @@ export const articles: SidebarCategory[] = [
   },
   {
     title: "Métiers",
+    retractable: true,
     links: [
       {
         name: "Mineur",

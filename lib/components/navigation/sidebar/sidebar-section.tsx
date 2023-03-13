@@ -15,6 +15,8 @@ export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) =>
   const categoryId = stringToId(category.title);
 
   const toggle = (): void => {
+    if (!category.retractable) return;
+
     addState({
       id: categoryId,
       state: !isOpen(categoryId)
@@ -25,7 +27,9 @@ export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) =>
     <div>
       <div className={tw.mb_2.flex.items_center.justify_between.cursor_pointer} onClick={toggle}>
         <p className={tw.uppercase.font_bold.text_neutral_200.tracking_wider.text_xs}>{category.title}</p>
-        <MdKeyboardArrowDown className={tw.text_neutral_200.h_4.w_4} />
+        {category.retractable && (
+          <MdKeyboardArrowDown className={tw.text_neutral_200.h_4.w_4} />
+        )}
       </div>
 
       <ul className={tw.max_h_0}></ul>
@@ -36,15 +40,18 @@ export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) =>
     <div>
       <div className={tw.mb_2.flex.items_center.justify_between.cursor_pointer} onClick={toggle}>
         <p className={tw.uppercase.font_bold.text_neutral_200.tracking_wider.text_xs}>{category.title}</p>
-        <MdKeyboardArrowDown className={tw.text_neutral_200.h_4.w_4} />
+        {category.retractable && (
+          <MdKeyboardArrowDown className={tw.text_neutral_200.h_4.w_4} />
+        )}
       </div>
 
       <ul className={clsx(
         tw.w_full.flex.flex_col.gap_2.overflow_y_hidden,
         tw.transition_["max-height"].duration_500,
         {
-          [tw.max_h_0]: !isOpen(categoryId),
-          [tw.max_h_96]: isOpen(categoryId)
+          [tw.max_h_0]: !isOpen(categoryId) && category.retractable,
+          [tw.max_h_96]: isOpen(categoryId) && category.retractable,
+          [tw.max_h_full]: !category.retractable
         }
       )}>
         {category.links.map((link, i) => (

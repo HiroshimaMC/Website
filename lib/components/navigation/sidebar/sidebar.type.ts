@@ -1,12 +1,15 @@
 import { PropsWithChildren } from "react";
 
 export type SidebarCategory = {
+  id?: number;
   title: string;
   url?: string;
+  retractable: boolean;
   links: SidebarCategoryLink[];
 };
 
 export type SidebarCategoryLink = {
+  id?: number;
   name: string;
   href: string;
 };
