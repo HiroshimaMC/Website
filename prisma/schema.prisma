@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Discord models
+model DiscordMember {
+  id            String            @id @unique @map("_id")
+  username      String
+  xp            Int               @default(0)
+  level         Int               @default(1)
+  messagesCount Int               @default(0) @map("messages_count")
+  //
+  player        IGPlayer?
+  tickets       DiscordTicket[]
+  //
+  sanctions     DiscordSanction[]
+  //
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+
+  @@map("discord_members")
+}
+
+model DiscordSanction {
+  id              Int                 @id @unique @default(autoincrement()) @map("_id")
+  type            DiscordSanctionType
+  duration        Int
+  //
+  member          DiscordMember       @relation(fields: [discordMemberId], references: [id])
+  discordMemberId String
+  //
+  createdAt       DateTime            @default(now()) @map("created_at")
+
+  @@map("discord_sanctions")
+}
+
+enum DiscordSanctionType {
+  BAN  @map("ban")
+  MUTE @map("mute")
+  KICK @map("kick")
+}
+
+model DiscordTicket {
+  id        Int                    @id @unique @default(autoincrement()) @map("_id")
+  channelId String?                @unique
+  status    DiscordTicketStatus    @default(OPENED)
+  usersId   String[]
+  //
+  author    DiscordMember          @relation(fields: [authorId], references: [id])
+  authorId  String
+  //
+  messages  DiscordTicketMessage[]
+  //
+  createdAt DateTime               @default(now()) @map("created_at")
+  updatedAt DateTime               @updatedAt @map("updated_at")
+  closedAt  DateTime?              @map("closed_at")
+
+  @@map("discord_tickets")
+}
+
+model DiscordTicketMessage {
+  id              String        @id @unique @map("_id")
+  authorId        String        @map("author_id")
+  content         String?
+  attachments     String[]
+  //
+  ticket          DiscordTicket @relation(fields: [ticketChannelId], references: [channelId])
+  ticketChannelId String
+  //
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  @@map("discord_ticket_messages")
+}
+
+enum DiscordTicketStatus {
+  OPENED  @map("opened")
+  CLOSED  @map("closed")
+  DELETED @map("deleted")
+}
+
+// In Game models
+model IGPlayer {
+  xuid             String         @id @unique
+  uuid             String         @unique
+  username         String         @unique
+  op               Boolean        @default(false)
+  ip               String
+  kills            Int            @default(0)
+  deaths           Int            @default(0)
+  permissions      String         @default("")
+  head             String         @default("steve.png")
+  inventory        String?
+  armorInventory   String?
+  ecInventory      String?
+  offHandInventory String?
+  //
+  rank             IGRank         @relation(fields: [rankId], references: [id])
+  rankId           Int
+  //
+  faction          IGFaction?     @relation(fields: [factionId], references: [id])
+  factionId        Int?
+  //
+  sanctions        IGSanction[]
+  //
+  discordMember    DiscordMember? @relation(fields: [discordMemberId], references: [id])
+  discordMemberId  String?        @unique @map("discord_member_id")
+  //
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  @@map("ig_players")
+}
+
+model IGRank {
+  id            Int        @id @unique @default(autoincrement()) @map("_id")
+  name          String
+  chatFormat    String     @map("chat_format")
+  nametagFormat String     @map("nametag_format")
+  default       Boolean    @default(false)
+  permissions   String     @default("")
+  //
+  players       IGPlayer[]
+  //
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  @@map("ig_ranks")
+}
+
+model IGSanction {
+  id           Int            @id @unique @default(autoincrement()) @map("_id")
+  type         IGSanctionType
+  duration     Int
+  //
+  player       IGPlayer       @relation(fields: [iGPlayerXuid], references: [xuid])
+  //
+  createdAt    DateTime       @default(now()) @map("created_at")
+  iGPlayerXuid String
+
+  @@map("ig_sanctions")
+}
+
+enum IGSanctionType {
+  BAN  @map("ban")
+  MUTE @map("mute")
+}
+
+model IGFaction {
+  id          Int         @id @unique @default(autoincrement()) @map("_id")
+  name        String      @unique
+  description String
+  power       Int         @default(1000)
+  kills       Int
+  deaths      Int
+  //
+  maxClaims   Int         @default(1) @map("max_claims")
+  maxHomes    Int         @default(1) @map("max_homes")
+  maxAllies   Int         @default(2) @map("max_allies")
+  //
+  members     IGPlayer[]
+  //
+  allies      IGFaction[] @relation("allies")
+  alliesWith  IGFaction[] @relation("allies")
+  //
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  @@map("ig_factions")
+}
