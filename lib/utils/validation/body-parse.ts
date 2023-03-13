@@ -1,10 +1,14 @@
+import { NextResponse } from "next/server";
 import { ZodObject } from "zod";
-import { HttpException, HttpStatus } from "../http";
+import { HttpStatus } from "../http";
 
-export const parseBody = (schema: ZodObject<never>, body: unknown): void | HttpException => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const parseBody = <T>(schema: ZodObject<any>, body: any): T | NextResponse => {
   try {
-    schema.parse(body);
+    return schema.parse(body) as T;
   } catch {
-    throw new HttpException(HttpStatus.BAD_REQUEST, "Invalid Body");
+    return new NextResponse(JSON.stringify({ message: "Invalid Body", statusCode: HttpStatus.BAD_REQUEST }), {
+      status: HttpStatus.BAD_REQUEST
+    });
   }
 };
