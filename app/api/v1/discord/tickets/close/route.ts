@@ -5,7 +5,7 @@ import { DiscordTicketStatus } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { CloseTicketBody, CloseTicketSchema } from "./close.type";
 
-export const PATCH = async (request: NextRequest): Promise<NextResponse> => {
+export const PATCH = async(request: NextRequest): Promise<NextResponse> => {
   const body = parseBody<CloseTicketBody>(CloseTicketSchema, await request.json());
   if (body instanceof NextResponse) return body;
 
