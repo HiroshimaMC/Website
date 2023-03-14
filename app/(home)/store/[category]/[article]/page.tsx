@@ -1,6 +1,13 @@
+import { Metadata } from "next";
 import { ReactElement } from "react";
 import { tw } from "typewind";
 import { ArticleProps } from "./article.type";
+
+export const generateMetadata = ({ params }: ArticleProps): Metadata => {
+  return {
+    title: `Hiroshima - ${params.article}`
+  };
+};
 
 const StoreArticle = ({ params }: ArticleProps): ReactElement => {
   return (
