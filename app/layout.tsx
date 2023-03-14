@@ -4,6 +4,14 @@ import "@lib/styles/font.css";
 import { ReactElement, ReactNode } from "react";
 import { tw } from "typewind";
 import { Footer } from "@lib/components/navigation/footer";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Hiroshima - Serveur Minecraft Bedrock Edition",
+  applicationName: "Hiroshima",
+  description: "Hiroshima est un serveur Minecraft Bedrock PVP Faction lancé pour la première fois en 2020.",
+  themeColor: "#C60303"
+};
 
 const RootLayout = ({ children }: { children: ReactNode }): ReactElement => {
   return (

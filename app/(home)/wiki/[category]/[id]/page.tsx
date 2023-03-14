@@ -1,8 +1,17 @@
 import { Markdown } from "@lib/components/container/markdown";
 import { getWikiArticle } from "@lib/configs/wiki/wiki.util";
 import { ReactElement } from "react";
+import type { Metadata } from "next";
 import { tw } from "typewind";
 import { ArticleProps } from "./article.type";
+
+export const generateMetadata = ({ params }: ArticleProps): Metadata => {
+  const article = getWikiArticle(params.category, params.id);
+
+  return {
+    title: `Hiroshima - ${article.name}`
+  };
+};
 
 const WikiArticlePage = ({ params }: ArticleProps): ReactElement => {
   const article = getWikiArticle(params.category, params.id);
