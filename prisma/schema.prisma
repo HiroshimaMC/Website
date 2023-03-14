@@ -7,6 +7,38 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+
+// Website models
+model WebStoreCategory {
+  id              Int               @id @unique @default(autoincrement()) @map("_id")
+  name            String
+  description     String
+  image           String?
+  //
+  WebStoreProduct WebStoreProduct[]
+  //
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  @@map("web_store_categories")
+}
+
+model WebStoreProduct {
+  id          Int              @id @unique @default(autoincrement()) @map("_id")
+  name        String
+  description String
+  price       Float
+  images      String[]
+  //
+  category    WebStoreCategory @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  //
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  @@map("web_store_products")
+}
+
 // Discord models
 model DiscordMember {
   id            String            @id @unique @map("_id")
@@ -22,7 +54,6 @@ model DiscordMember {
   //
   createdAt     DateTime          @default(now()) @map("created_at")
   updatedAt     DateTime          @updatedAt @map("updated_at")
-
   @@map("discord_members")
 }
 
@@ -35,7 +66,6 @@ model DiscordSanction {
   discordMemberId String
   //
   createdAt       DateTime            @default(now()) @map("created_at")
-
   @@map("discord_sanctions")
 }
 
@@ -59,7 +89,6 @@ model DiscordTicket {
   createdAt DateTime               @default(now()) @map("created_at")
   updatedAt DateTime               @updatedAt @map("updated_at")
   closedAt  DateTime?              @map("closed_at")
-
   @@map("discord_tickets")
 }
 
@@ -73,7 +102,6 @@ model DiscordTicketMessage {
   ticketChannelId String
   //
   createdAt       DateTime      @default(now()) @map("created_at")
-
   @@map("discord_ticket_messages")
 }
 
@@ -112,7 +140,6 @@ model IGPlayer {
   //
   createdAt        DateTime       @default(now()) @map("created_at")
   updatedAt        DateTime       @updatedAt @map("updated_at")
-
   @@map("ig_players")
 }
 
@@ -128,7 +155,6 @@ model IGRank {
   //
   createdAt     DateTime   @default(now()) @map("created_at")
   updatedAt     DateTime   @updatedAt @map("updated_at")
-
   @@map("ig_ranks")
 }
 
@@ -141,7 +167,6 @@ model IGSanction {
   //
   createdAt    DateTime       @default(now()) @map("created_at")
   iGPlayerXuid String
-
   @@map("ig_sanctions")
 }
 
@@ -169,6 +194,5 @@ model IGFaction {
   //
   createdAt   DateTime    @default(now()) @map("created_at")
   updatedAt   DateTime    @updatedAt @map("updated_at")
-
   @@map("ig_factions")
 }
