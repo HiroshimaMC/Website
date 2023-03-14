@@ -3,11 +3,10 @@ import prisma from "@lib/utils/prisma";
 import { parseBody } from "@lib/utils/validation";
 import { DiscordTicketStatus } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
-import { CreateMemberSchema } from "../../members/create/create.type";
-import { CreateTicketBody } from "./create.type";
+import { CreateTicketBody, CreateTicketSchema } from "./create.type";
 
 export const POST = async(request: NextRequest): Promise<NextResponse> => {
-  const body = parseBody<CreateTicketBody>(CreateMemberSchema, await request.json());
+  const body = parseBody<CreateTicketBody>(CreateTicketSchema, await request.json());
   if (body instanceof NextResponse) return body;
 
   const userTickets = await prisma.discordTicket.findMany({
