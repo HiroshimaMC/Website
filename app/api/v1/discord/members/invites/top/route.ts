@@ -28,7 +28,7 @@ export const GET = async(): Promise<NextResponse> => {
   return new NextResponse(JSON.stringify(filteredInvites), {
     status: HttpStatus.OK,
     headers: {
-      "Cache.Control": "no-store"
+      "Cache-Control": "no-store"
     }
   });
 };
