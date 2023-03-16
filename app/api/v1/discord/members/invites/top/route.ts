@@ -26,9 +26,6 @@ export const GET = async(): Promise<NextResponse> => {
   filteredInvites = filteredInvites.sort((a, b) => b.uses - a.uses).slice(0, 10);
 
   return new NextResponse(JSON.stringify(filteredInvites), {
-    status: HttpStatus.OK,
-    headers: {
-      "Cache-Control": "no-store"
-    }
+    status: HttpStatus.OK
   });
 };
