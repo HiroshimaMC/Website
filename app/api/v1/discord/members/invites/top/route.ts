@@ -2,8 +2,14 @@ import { HttpStatus } from "@lib/utils/http";
 import prisma from "@lib/utils/prisma";
 import { NextResponse } from "next/server";
 
-export const GET = async(): Promise<NextResponse> => {
-  const invites = await prisma.discordInvite.findMany();
+export const GET = async (): Promise<NextResponse> => {
+  const invites = await prisma.discordInvite.findMany({
+    where: {
+      deletedAt: {
+        equals: null
+      }
+    }
+  });
 
   let filteredInvites: { inviterId: string, uses: number }[] = [];
 
@@ -19,5 +25,10 @@ export const GET = async(): Promise<NextResponse> => {
 
   filteredInvites = filteredInvites.sort((a, b) => b.uses - a.uses).slice(0, 10);
 
-  return new NextResponse(JSON.stringify(filteredInvites), { status: HttpStatus.OK });
+  return new NextResponse(JSON.stringify(filteredInvites), {
+    status: HttpStatus.OK,
+    headers: {
+      "Cache.Control": "no-store"
+    }
+  });
 };
