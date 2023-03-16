@@ -1,12 +1,19 @@
 import { ReactElement } from "react";
-import { statusBedrock } from "minecraft-server-util";
+import { BedrockStatusResponse, statusBedrock } from "minecraft-server-util";
 import { tw } from "typewind";
 
 export const ServerInfosSection = async(): Promise<ReactElement> => {
-  const result = await statusBedrock("play.mcpe.fr", 19132, {
-    timeout: 1000,
-    enableSRV: true
-  });
+  let result: BedrockStatusResponse | null;
+
+  try {
+    result = await statusBedrock("play.mcpe.fr", 19132, {
+      timeout: 1000,
+      enableSRV: true
+    });
+  } catch {
+    result = null;
+  }
+
 
   const style = tw.text_neutral_100.uppercase.font_medium.text_sm;
 
