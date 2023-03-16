@@ -1,8 +1,11 @@
 import { HttpStatus } from "@lib/utils/http";
 import prisma from "@lib/utils/prisma";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export const GET = async(): Promise<NextResponse> => {
+export const GET = async(request: NextRequest): Promise<NextResponse> => {
+  // Only to generate dynamic route
+  request.headers;
+
   const invites = await prisma.discordInvite.findMany({
     where: {
       deletedAt: {
