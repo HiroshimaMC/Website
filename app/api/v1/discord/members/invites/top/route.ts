@@ -2,7 +2,7 @@ import { HttpStatus } from "@lib/utils/http";
 import prisma from "@lib/utils/prisma";
 import { NextResponse } from "next/server";
 
-export const GET = async (): Promise<NextResponse> => {
+export const GET = async(): Promise<NextResponse> => {
   const invites = await prisma.discordInvite.findMany({
     where: {
       deletedAt: {
