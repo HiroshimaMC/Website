@@ -7,6 +7,38 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Website models
+model WebStoreCategory {
+  id              Int               @id @unique @default(autoincrement()) @map("_id")
+  name            String
+  description     String
+  image           String?
+  //
+  WebStoreProduct WebStoreProduct[]
+  //
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  @@map("web_store_categories")
+}
+
+model WebStoreProduct {
+  id          Int              @id @unique @default(autoincrement()) @map("_id")
+  name        String
+  description String
+  price       Float
+  images      String[]
+  //
+  category    WebStoreCategory @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  //
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  @@map("web_store_products")
+}
+
+// Discord models
 // Discord models
 model DiscordMember {
   id            String            @id @unique @map("_id")
@@ -14,6 +46,7 @@ model DiscordMember {
   xp            Int               @default(0)
   level         Int               @default(1)
   messagesCount Int               @default(0) @map("messages_count")
+  invites       DiscordInvite[]
   //
   player        IGPlayer?
   tickets       DiscordTicket[]
@@ -24,6 +57,19 @@ model DiscordMember {
   updatedAt     DateTime          @updatedAt @map("updated_at")
 
   @@map("discord_members")
+}
+
+model DiscordInvite {
+  id              Int           @id @unique @default(autoincrement()) @map("_id")
+  userId          String
+  //
+  discordMember   DiscordMember @relation(fields: [discordMemberId], references: [id])
+  discordMemberId String
+  //
+  createdAt       DateTime      @default(now()) @map("created_at")
+  deletedAt       DateTime?
+
+  @@map("discord_invites")
 }
 
 model DiscordSanction {

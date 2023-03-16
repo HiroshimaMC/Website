@@ -1,10 +1,11 @@
 export const stringToId = (text: string): string => {
-  return text
-    .toLowerCase()
-    .replace("é", "e")
-    .replace("è", "e")
-    .replace("à", "a")
-    .replace("â", "a")
-    .replace("ô", "o")
-    .replace(/\W/g, "_");
+  let str = text
+    .replace(/\s+/g, "-")
+    .normalize("NFD")
+    .replace(/[^a-zA-Z0-9-]+/g, "")
+    .toLowerCase();
+
+  if (str.startsWith("-")) str = str.substring(1);
+
+  return str;
 };
