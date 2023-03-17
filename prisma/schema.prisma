@@ -30,7 +30,7 @@ model WebStoreProduct {
   images      String[]
   //
   category    WebStoreCategory @relation(fields: [categoryId], references: [id])
-  categoryId  Int
+  categoryId  Int              @map("category_id")
   //
   createdAt   DateTime         @default(now()) @map("created_at")
   updatedAt   DateTime         @updatedAt @map("updated_at")
@@ -38,7 +38,6 @@ model WebStoreProduct {
   @@map("web_store_products")
 }
 
-// Discord models
 // Discord models
 model DiscordMember {
   id            String            @id @unique @map("_id")
@@ -48,7 +47,6 @@ model DiscordMember {
   messagesCount Int               @default(0) @map("messages_count")
   invites       DiscordInvite[]
   //
-  player        IGPlayer?
   tickets       DiscordTicket[]
   //
   sanctions     DiscordSanction[]
@@ -67,7 +65,7 @@ model DiscordInvite {
   discordMemberId String
   //
   createdAt       DateTime      @default(now()) @map("created_at")
-  deletedAt       DateTime?
+  deletedAt       DateTime?     @map("deleted_at")
 
   @@map("discord_invites")
 }
@@ -78,7 +76,7 @@ model DiscordSanction {
   duration        Int
   //
   member          DiscordMember       @relation(fields: [discordMemberId], references: [id])
-  discordMemberId String
+  discordMemberId String              @map("discord_member_id")
   //
   createdAt       DateTime            @default(now()) @map("created_at")
 
@@ -131,35 +129,46 @@ enum DiscordTicketStatus {
 
 // In Game models
 model IGPlayer {
-  xuid             String         @id @unique
-  uuid             String         @unique
-  username         String         @unique
-  op               Boolean        @default(false)
-  ip               String
-  kills            Int            @default(0)
-  deaths           Int            @default(0)
-  permissions      String         @default("")
-  head             String         @default("steve.png")
+  xuid             String       @id @unique
+  uuid             String       @unique
+  username         String       @unique
+  money            BigInt       @default(1000)
+  kills            Int          @default(0)
+  deaths           Int          @default(0)
+  permissions      String       @default("")
+  head             String       @default("steve.png")
+  //
   inventory        String?
-  armorInventory   String?
-  ecInventory      String?
-  offHandInventory String?
+  armorInventory   String?      @map("armor_inventory")
+  ecInventory      String?      @map("ec_inventory")
+  offHandInventory String?      @map("off_hand_inventory")
   //
-  rank             IGRank         @relation(fields: [rankId], references: [id])
-  rankId           Int
+  kitCooldown      Int          @default(0) @map("kit_cooldown")
   //
-  faction          IGFaction?     @relation(fields: [factionId], references: [id])
-  factionId        Int?
+  rank             IGRank       @relation(fields: [rankId], references: [id])
+  rankId           Int          @map("rank_id")
+  //
+  factionRank      String?      @map("faction_rank")
+  faction          IGFaction?   @relation(fields: [factionId], references: [id])
+  factionId        Int?         @map("faction_id")
   //
   sanctions        IGSanction[]
+  ip               IGAdress[]
+  homes            IGHome[]
   //
-  discordMember    DiscordMember? @relation(fields: [discordMemberId], references: [id])
-  discordMemberId  String?        @unique @map("discord_member_id")
-  //
-  createdAt        DateTime       @default(now()) @map("created_at")
-  updatedAt        DateTime       @updatedAt @map("updated_at")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
 
   @@map("ig_players")
+}
+
+model IGAdress {
+  id         Int      @id @unique @default(autoincrement()) @map("_id")
+  player     IGPlayer @relation(fields: [playerXuid], references: [xuid])
+  playerXuid String   @map("player_xuid")
+  ip         String
+
+  @@map("ig_adresses")
 }
 
 model IGRank {
@@ -178,15 +187,32 @@ model IGRank {
   @@map("ig_ranks")
 }
 
+model IGHome {
+  id         Int      @id @unique @default(autoincrement()) @map("_id")
+  name       String
+  x          Float
+  y          Float
+  z          Float
+  worldName  String   @map("world_na,e")
+  servername String   @map("server_name")
+  //
+  player     IGPlayer @relation(fields: [playerXuid], references: [xuid])
+  playerXuid String   @map("player_xuid")
+  //
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("ig_homes")
+}
+
 model IGSanction {
-  id           Int            @id @unique @default(autoincrement()) @map("_id")
-  type         IGSanctionType
-  duration     Int
+  id         Int            @id @unique @default(autoincrement()) @map("_id")
+  type       IGSanctionType
+  duration   Int
   //
-  player       IGPlayer       @relation(fields: [iGPlayerXuid], references: [xuid])
+  player     IGPlayer       @relation(fields: [playerXuid], references: [xuid])
+  playerXuid String         @map("player_xuid")
   //
-  createdAt    DateTime       @default(now()) @map("created_at")
-  iGPlayerXuid String
+  createdAt  DateTime       @default(now()) @map("created_at")
 
   @@map("ig_sanctions")
 }
@@ -197,24 +223,43 @@ enum IGSanctionType {
 }
 
 model IGFaction {
-  id          Int         @id @unique @default(autoincrement()) @map("_id")
-  name        String      @unique
+  id          Int             @id @unique @default(autoincrement()) @map("_id")
+  name        String          @unique
   description String
-  power       Int         @default(1000)
-  kills       Int
-  deaths      Int
+  power       Int             @default(1000)
+  kills       Int             @default(0)
+  deaths      Int             @default(0)
   //
-  maxClaims   Int         @default(1) @map("max_claims")
-  maxHomes    Int         @default(1) @map("max_homes")
-  maxAllies   Int         @default(2) @map("max_allies")
+  maxClaims   Int             @default(1) @map("max_claims")
+  maxHomes    Int             @default(1) @map("max_homes")
+  maxAllies   Int             @default(2) @map("max_allies")
+  maxPlayers  Int             @default(1) @map("max_players")
   //
   members     IGPlayer[]
   //
-  allies      IGFaction[] @relation("allies")
-  alliesWith  IGFaction[] @relation("allies")
+  allies      IGFaction[]     @relation("allies")
+  alliesWith  IGFaction[]     @relation("allies")
   //
-  createdAt   DateTime    @default(now()) @map("created_at")
-  updatedAt   DateTime    @updatedAt @map("updated_at")
+  homes       IGFactionHome[]
+  //
+  createdAt   DateTime        @default(now()) @map("created_at")
 
   @@map("ig_factions")
+}
+
+model IGFactionHome {
+  id         Int       @id @unique @default(autoincrement()) @map("_id")
+  name       String
+  x          Float
+  y          Float
+  z          Float
+  worldName  String    @map("world_name")
+  serverName String    @map("server_name")
+  //
+  faction    IGFaction @relation(fields: [factionId], references: [id])
+  factionId  Int       @map("faction_id")
+  //
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@map("ig_faction_homes")
 }
