@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { tw } from "typewind";
 import { LoginBody, LoginSchema } from "./login.type";
 import { Input } from "@lib/components/form/input";
+import { Label } from "@lib/components/form/label";
 
 export const LoginForm = (): ReactElement => {
   const { register, handleSubmit, formState: { errors } } = useForm<LoginBody>({
@@ -14,19 +15,13 @@ export const LoginForm = (): ReactElement => {
 
   return (
     <form onSubmit={handleSubmit(() => null)} className={tw.w_full.grid.gap_6}>
-      <div>
-        {errors.email && (
-          <p className={tw.text_primary}>{errors.email?.message}</p>
-        )}
+      <Label id="email" label="Adresse email" error={errors.email?.message}>
         <Input type="email" id="email" placeholder="Adresse email" {...register("email")} className={tw.w_full} />
-      </div>
+      </Label>
 
-      <div>
-        {errors.password && (
-          <p className={tw.text_primary}>{errors.password?.message}</p>
-        )}
+      <Label id="password" label="Mot de passe" error={errors.password?.message}>
         <Input type="password" id="password" placeholder="Mot de passe" {...register("password")} className={tw.w_full} />
-      </div>
+      </Label>
 
       <Button size="full">Se connecter</Button>
     </form>
