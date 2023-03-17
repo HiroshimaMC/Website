@@ -4,7 +4,7 @@ import Link from "next/link";
 import { tw } from "typewind";
 
 const styles = clsx(
-  tw.flex.items_center.gap_2,
+  tw.flex.items_center.justify_center.gap_2,
   tw.text_neutral_100.font_medium.text_lg.tracking_wide,
   tw.rounded_md.bg_gradient_to_r.from_primary_light.to_primary,
   tw.hover(tw.bg_gradient_to_r.from_primary_light.to_primary_light),
