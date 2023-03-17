@@ -52,7 +52,7 @@ export const TopVoteSection = async(): Promise<ReactElement> => {
           Réalisez un enchainement de plusieurs votes quotidiens et obtenez des récompenses différentes.
         </Text>
 
-        <LinkButton href="/vote" type="small" className={tw.mt_6}>Voter</LinkButton>
+        <LinkButton href="/vote" size="small" className={tw.mt_6}>Voter</LinkButton>
       </div>
     </div>
   );
