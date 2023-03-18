@@ -14,6 +14,12 @@ const LoginPage = (): ReactElement => {
         <Image src="/images/logo.png" alt="Hiroshima Logo" width={80} height={80} />
 
         <LoginForm />
+
+        <div className={tw.border_2.border_dark_100.rounded_md.p_4}>
+          <p className={tw.text_neutral_100}>
+            Vous n{"'"}avez pas encore de compte ? Créez-en un en executant la commande <span className={tw.font_bold}>/link</span> en jeu.
+          </p>
+        </div>
       </div>
 
       <div className={tw.border_l_2.border_primary_transluicid.hidden.lg(tw.block)}>
