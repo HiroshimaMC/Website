@@ -7,7 +7,7 @@ import { LoginForm } from "./login.form";
 const LoginPage = (): ReactElement => {
   return (
     <div className={clsx(
-      tw.grid,
+      tw.grid.h_screen,
       tw.lg(tw.grid_cols_2)
     )}>
       <div className={tw.container.flex.flex_col.gap_16.justify_center.items_center.max_w_xl}>
@@ -16,7 +16,7 @@ const LoginPage = (): ReactElement => {
         <LoginForm />
       </div>
 
-      <div className={tw.border_l_2.border_primary_transluicid}>
+      <div className={tw.border_l_2.border_primary_transluicid.hidden.lg(tw.block)}>
         <div className={tw.bg_header.w_full.h_screen.opacity_20} />
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@lib/components/form/button";
 import { ReactElement } from "react";
-import { useForm } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { tw } from "typewind";
 import { LoginBody, LoginSchema } from "./login.type";
@@ -13,14 +13,26 @@ export const LoginForm = (): ReactElement => {
     resolver: zodResolver(LoginSchema)
   });
 
+  const onSubmit: SubmitHandler<LoginBody> = (data) => {
+    console.log(data);
+  };
+
   return (
-    <form onSubmit={handleSubmit(() => null)} className={tw.w_full.grid.gap_6}>
-      <Label id="email" label="Adresse email" error={errors.email?.message}>
-        <Input type="email" id="email" placeholder="Adresse email" {...register("email")} className={tw.w_full} />
+    <form onSubmit={handleSubmit(onSubmit)} className={tw.w_full.grid.gap_8}>
+      <Label htmlFor="email" label="Adresse email" error={errors.email}>
+        <Input
+          type="email"
+          id="email"
+          placeholder="Adresse email"
+          {...register("email")} />
       </Label>
 
-      <Label id="password" label="Mot de passe" error={errors.password?.message}>
-        <Input type="password" id="password" placeholder="Mot de passe" {...register("password")} className={tw.w_full} />
+      <Label htmlFor="password" label="Mot de passe" error={errors.password}>
+        <Input
+          type="password"
+          id="password"
+          placeholder="Mot de passe"
+          {...register("password")} />
       </Label>
 
       <Button size="full">Se connecter</Button>
