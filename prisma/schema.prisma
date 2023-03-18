@@ -8,6 +8,28 @@ datasource db {
 }
 
 // Website models
+model WebUser {
+  id         Int      @id @unique @default(autoincrement()) @map("_id")
+  username   String
+  email      String   @unique
+  password   String
+  role       WebRole  @default(GUEST)
+  //
+  player     IGPlayer @relation(fields: [playerXuid], references: [xuid])
+  playerXuid String   @unique @map("player_xuid")
+  //
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("web_users")
+}
+
+enum WebRole {
+  GUEST @map("guest")
+  MOD   @map("mod")
+  ADMIN @map("admin")
+}
+
 model WebStoreCategory {
   id              Int               @id @unique @default(autoincrement()) @map("_id")
   name            String
@@ -137,6 +159,7 @@ model IGPlayer {
   deaths           Int          @default(0)
   permissions      String       @default("")
   head             String       @default("steve.png")
+  lang             String       @default("fr_FR")
   //
   inventory        String?
   armorInventory   String?      @map("armor_inventory")
@@ -155,6 +178,8 @@ model IGPlayer {
   sanctions        IGSanction[]
   ip               IGAdress[]
   homes            IGHome[]
+  //
+  user             WebUser?
   //
   createdAt        DateTime     @default(now()) @map("created_at")
   updatedAt        DateTime     @updatedAt @map("updated_at")
