@@ -9,17 +9,19 @@ datasource db {
 
 // Website models
 model WebUser {
-  id         Int      @id @unique @default(autoincrement()) @map("_id")
-  username   String
-  email      String   @unique
-  password   String
-  role       WebRole  @default(GUEST)
+  id            Int               @id @unique @default(autoincrement()) @map("_id")
+  username      String
+  email         String            @unique
+  password      String
+  role          WebRole           @default(GUEST)
   //
-  player     IGPlayer @relation(fields: [playerXuid], references: [xuid])
-  playerXuid String   @unique @map("player_xuid")
+  player        IGPlayer          @relation(fields: [playerXuid], references: [xuid])
+  playerXuid    String            @unique @map("player_xuid")
   //
-  createdAt  DateTime @default(now()) @map("created_at")
-  updatedAt  DateTime @updatedAt @map("updated_at")
+  refreshTokens WebRefreshToken[]
+  //
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
 
   @@map("web_users")
 }
@@ -28,6 +30,19 @@ enum WebRole {
   GUEST @map("guest")
   MOD   @map("mod")
   ADMIN @map("admin")
+}
+
+model WebRefreshToken {
+  id          String   @id @unique @map("_id")
+  hashedToken String   @map("hashed_token")
+  //
+  user        WebUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int      @map("user_id")
+  //
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("web_refresh_tokens")
 }
 
 model WebStoreCategory {

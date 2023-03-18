@@ -8,7 +8,7 @@ export const links: NavbarLink[] = [
   },
   {
     name: "Boutique",
-    href: "/store",
+    href: "https://store.mcpe.fr",
     position: "left"
   },
   {

@@ -6,11 +6,11 @@ export const sections: FooterSection[] = [
     links: [
       {
         name: "Recrutements",
-        href: "/"
+        href: "https://forms.gle/UxWXqsKv2e9xFLjf6"
       },
       {
         name: "Voter",
-        href: "/"
+        href: "/vote"
       }
     ]
   },
@@ -19,11 +19,11 @@ export const sections: FooterSection[] = [
     links: [
       {
         name: "Boutique",
-        href: "/store"
+        href: "https://store.mcpe.fr"
       },
       {
         name: "Discord",
-        href: "/store"
+        href: "/discord"
       }
     ]
   },
@@ -32,7 +32,7 @@ export const sections: FooterSection[] = [
     links: [
       {
         name: "HiroTeam",
-        href: "/hiroteam"
+        href: "https://hiroteam.fr"
       }
     ]
   }
