@@ -13,10 +13,10 @@ export const NavbarLink: Component<NavbarLinkProps> = ({ link, ...props }) => {
 
   return (
     <li className={clsx(
-      tw.w_full
+      tw.w_full.lg(tw.flex.justify_center)
     )}>
       <Link href={link.href} {...props} className={clsx(
-        tw.flex.text_neutral_100.text_lg.font_semibold.py_1.px_2.rounded_md.w_full,
+        tw.flex.text_neutral_100.text_lg.font_semibold.py_1.px_2.rounded_md.w_fit,
         tw.transition_colors.duration_200,
         tw.lg(tw.justify_center.bg_transparent),
         tw.hover(tw.text_secondary.bg_dark_100.lg(tw.bg_transparent)),

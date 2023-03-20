@@ -12,11 +12,11 @@ export const NavbarLoginLink = (): ReactElement => {
 
   if (user) {
     return (
-      <li>
+      <li className={tw.w_full.lg(tw.flex.justify_center)}>
         <p className={clsx(
-          tw.flex.items_center.gap_2.text_neutral_100.text_lg.font_semibold.py_1.px_2.rounded_md.w_full.cursor_pointer,
+          tw.flex.flex_row_reverse.items_center.gap_2.text_neutral_100.text_lg.font_semibold.py_1.px_2.rounded_md.cursor_pointer.w_fit,
           tw.transition_colors.duration_200,
-          tw.lg(tw.justify_center.bg_transparent),
+          tw.lg(tw.justify_center.bg_transparent.flex_row),
           tw.hover(tw.text_secondary.bg_dark_100.lg(tw.bg_transparent)),
         )}>
           <Image src={user.head} alt="Player Header" width={20} height={20} className={tw.pointer_events_none} />
