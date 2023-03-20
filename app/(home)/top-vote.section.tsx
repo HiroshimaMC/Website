@@ -80,8 +80,10 @@ const Podium = ({ voters }: { voters: Voters[] }): ReactElement => {
           <div key={i} className={tw.flex.gap_2.items_center.justify_between.rounded_md.border_2.border_dark_100.p_3}>
             <div className={tw.flex.items_center.gap_4}>
               <p className={tw.text_neutral_200}>#{i + 4}</p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://mc-heads.net/avatar/MHF_Steve" alt="Player head" height={40} width={40} className={tw.rounded_md} />
+              <Image
+                src="https://mc-heads.net/avatar/MHF_Steve"
+                alt="Player head" height={40} width={40}
+                className={tw.rounded_md.pointer_events_none} />
               <p className={tw.text_neutral_100.font_medium.overflow_ellipsis.line_clamp_1}>{voter.nickname}</p>
             </div>
             <p className={tw.text_neutral_100.font_medium}>{voter.votes}</p>
@@ -108,10 +110,10 @@ const Rank = ({ voter, rank }: { voter: Voters | undefined, rank: number }): Rea
           [tw.mb_3.lg(tw.mb_6)]: rank === 0
         }
       )}>
-        <Image src={image[rank]} alt="Medal" fill className={tw.object_contain} />
+        <Image src={image[rank]} alt="Medal" fill className={tw.object_contain.pointer_events_none} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="https://mc-heads.net/avatar/MHF_Steve" alt="Player head" className={clsx(
-          tw.rounded_md.absolute.h_8.w_8.mt_4,
+          tw.rounded_md.absolute.h_8.w_8.mt_4.pointer_events_none,
           tw.lg(tw.h_12.w_12)
         )} />
       </div>

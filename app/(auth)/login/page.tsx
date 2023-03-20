@@ -13,7 +13,7 @@ const LoginPage = (): ReactElement => {
         tw.lg(tw.grid_cols_2)
       )}>
         <div className={tw.container.flex.flex_col.gap_16.justify_center.items_center.max_w_xl}>
-          <Image src="/images/logo.png" alt="Hiroshima Logo" width={80} height={80} />
+          <Image src="/images/logo.png" alt="Hiroshima Logo" width={80} height={80} className={tw.pointer_events_none} />
 
           <LoginForm />
 

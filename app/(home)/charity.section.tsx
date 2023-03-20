@@ -32,7 +32,7 @@ export const CharitySection = (): ReactElement => {
       </div>
 
       <Image src="/images/hello-player.png" alt="Minecraft Player" height={410} width={410} className={clsx(
-        tw.absolute.hidden.right_0.bottom_0,
+        tw.absolute.hidden.right_0.bottom_0.pointer_events_none,
         tw.lg(tw.block)
       )} />
     </div>

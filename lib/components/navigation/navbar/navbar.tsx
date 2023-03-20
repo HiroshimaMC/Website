@@ -39,7 +39,7 @@ export const Navbar = (): ReactElement => {
     )}>
       <div className={tw.container.h_20.flex.items_center.justify_between}>
         <Link href="/" className={tw.w_fit}>
-          <Image src="/images/logo.png" alt="Hiroshima Icon" width={50} height={50} />
+          <Image src="/images/logo.png" alt="Hiroshima Icon" width={50} height={50} className={tw.pointer_events_none} />
         </Link>
 
         <Hamburger open={isOpen} setOpen={setIsOpen} />
@@ -76,7 +76,7 @@ export const Navbar = (): ReactElement => {
         ))}
 
         <Link href="/" className={tw.w_fit.mx_auto}>
-          <Image src="/images/logo.png" alt="Hiroshima Icon" width={60} height={60} />
+          <Image src="/images/logo.png" alt="Hiroshima Icon" width={60} height={60} className={tw.pointer_events_none} />
         </Link>
 
         {getLinks()[1].map((link, i) => (
