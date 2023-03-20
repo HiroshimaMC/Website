@@ -1,11 +1,11 @@
 import { NavbarLink } from "./navbar.type";
 
 export const links: NavbarLink[] = [
-  {
-    name: "Voter",
-    href: "/vote",
-    position: "left"
-  },
+  // {
+  //   name: "Voter",
+  //   href: "/vote",
+  //   position: "left"
+  // },
   {
     name: "Boutique",
     href: "https://store.mcpe.fr",
@@ -14,7 +14,7 @@ export const links: NavbarLink[] = [
   {
     name: "Wiki",
     href: "/wiki",
-    position: "right"
+    position: "left"
   },
   {
     name: "Discord",

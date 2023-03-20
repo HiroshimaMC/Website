@@ -10,6 +10,7 @@ import { getLinks, links } from "./navbar.util";
 import { NavbarLink } from "./navbar-link";
 import { Hamburger } from "../hamburger/hamburger";
 import { usePathname } from "next/navigation";
+import { NavbarLoginLink } from "./navbar-login-link";
 
 export const Navbar = (): ReactElement => {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,6 +56,8 @@ export const Navbar = (): ReactElement => {
           {links.map((link, i) => (
             <NavbarLink link={link} key={i} />
           ))}
+
+          <NavbarLoginLink />
         </ul>
       </div>
     </nav>
@@ -79,6 +82,8 @@ export const Navbar = (): ReactElement => {
         {getLinks()[1].map((link, i) => (
           <NavbarLink link={link} key={i} />
         ))}
+
+        <NavbarLoginLink />
       </ul>
     </nav>
   );

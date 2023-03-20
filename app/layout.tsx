@@ -4,6 +4,8 @@ import "@lib/styles/font.css";
 import { ReactElement, ReactNode } from "react";
 import { tw } from "typewind";
 import { Metadata } from "next";
+import AuthProvider from "@lib/contexts/auth/auth.context";
+import { AuthUser } from "@lib/contexts/auth";
 
 export const metadata: Metadata = {
   title: "Hiroshima - Serveur Minecraft Bedrock Edition",
@@ -12,11 +14,21 @@ export const metadata: Metadata = {
   themeColor: "#C60303"
 };
 
-const RootLayout = ({ children }: { children: ReactNode }): ReactElement => {
+const getUser = (): AuthUser | null => {
+  return {
+    id: 1,
+    username: "RomainSav",
+    head: "https://mc-heads.net/avatar/RomainSav"
+  };
+};
+
+const RootLayout = async({ children }: { children: ReactNode }): Promise<ReactElement> => {
   return (
     <html lang="fr">
       <body className={tw.relative.min_h_screen.bg_dark}>
-        {children}
+        <AuthProvider value={getUser()}>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );
