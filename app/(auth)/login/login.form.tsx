@@ -4,22 +4,34 @@ import { ReactElement } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { tw } from "typewind";
-import { LoginBody, LoginSchema } from "./login.type";
+import { LoginPayload, LoginSchema } from "./login.type";
 import { Input } from "@lib/components/form/input";
 import { Label } from "@lib/components/form/label";
+import { login } from "./login.util";
+import { redirect } from "next/navigation";
+import { useLoadingStore } from "@lib/stores/loading";
 
 export const LoginForm = (): ReactElement => {
-  const { register, handleSubmit, formState: { errors } } = useForm<LoginBody>({
+  const [turnOffLoading, turnOnLoading] = useLoadingStore((state) => [state.turnOffLoading, state.turnOnLoading]);
+  const { register, handleSubmit, formState: { errors }, setError } = useForm<LoginPayload>({
     resolver: zodResolver(LoginSchema)
   });
 
-  const onSubmit: SubmitHandler<LoginBody> = (data) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<LoginPayload> = (data) => {
+    turnOnLoading();
+
+    login(data)
+      .then(() => redirect("/"))
+      .catch(() => {
+        setError("email", { message: "Identifiants invalides" });
+        setError("password", { message: "Identifiants invalides" });
+      })
+      .finally(() => turnOffLoading());
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={tw.w_full.grid.gap_8}>
-      <Label htmlFor="email" label="Adresse email" error={errors.email}>
+      <Label htmlFor="email" label="Adresse email" error={errors.email?.message}>
         <Input
           type="email"
           id="email"
@@ -27,7 +39,7 @@ export const LoginForm = (): ReactElement => {
           {...register("email")} />
       </Label>
 
-      <Label htmlFor="password" label="Mot de passe" error={errors.password}>
+      <Label htmlFor="password" label="Mot de passe" error={errors.password?.message}>
         <Input
           type="password"
           id="password"

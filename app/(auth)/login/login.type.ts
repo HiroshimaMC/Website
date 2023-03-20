@@ -16,4 +16,4 @@ export const LoginSchema = z.object({
     })
 });
 
-export type LoginBody = z.infer<typeof LoginSchema>;
+export type LoginPayload = z.infer<typeof LoginSchema>;

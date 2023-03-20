@@ -14,7 +14,7 @@ export const Label: Component<LabelProps> = (props) => {
       <span className={tw.flex.justify_between}>
         <p className={tw.text_neutral_100.uppercase.font_medium.text_sm}>{label}</p>
         {error && (
-          <p className={tw.text_primary.uppercase.font_medium.text_sm}>{error.message}</p>
+          <p className={tw.text_primary.uppercase.font_medium.text_sm}>{error}</p>
         )}
       </span>
       {children}
