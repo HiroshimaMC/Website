@@ -20,11 +20,9 @@ export const NavbarLink: Component<NavbarLinkProps> = ({ link, ...props }) => {
         tw.transition_colors.duration_200,
         tw.lg(tw.justify_center.bg_transparent),
         tw.hover(tw.text_secondary.bg_dark_100.lg(tw.bg_transparent)),
-
         {
           [tw.text_secondary.bg_dark_100]: pathname === link.href
         },
-
         props.className
       )}>{link.name}</Link>
     </li>
