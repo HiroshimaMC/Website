@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
+import { AuthUser } from "@lib/contexts/auth";
 
 export const generateAccessToken = (userId: number): string => {
   return jwt.sign({ userId }, process.env.JWT_ACCESS_SECRET, {
@@ -27,4 +28,13 @@ export const generateTokens = (userId: number, jti: string): Tokens => {
 
 export const hashToken = (token: string): string => {
   return crypto.createHash("sha512").update(token).digest("hex");
+};
+
+export const getUser = async(): Promise<AuthUser | null> => {
+  return {
+    id: 1,
+    username: "RomainSav",
+    head: "https://mc-heads.net/avatar/RomainSav"
+  };
+  // return null;
 };
