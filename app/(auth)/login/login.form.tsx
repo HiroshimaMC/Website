@@ -17,7 +17,7 @@ export const LoginForm = (): ReactElement => {
     resolver: zodResolver(LoginSchema)
   });
 
-  const onSubmit: SubmitHandler<LoginPayload> = (data) => {
+  const onSubmit: SubmitHandler<LoginPayload> = (data): void => {
     turnOnLoading();
 
     login(data)
@@ -26,7 +26,7 @@ export const LoginForm = (): ReactElement => {
         setError("email", { message: "Identifiants invalides" });
         setError("password", { message: "Identifiants invalides" });
       })
-      .finally(() => turnOffLoading());
+      .finally(turnOffLoading);
   };
 
   return (
