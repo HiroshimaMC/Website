@@ -4,6 +4,14 @@ const nextConfig = {
   experimental: {
     appDir: true,
     swcPlugins: [["typewind/swc", {}]]
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "mc-heads.net"
+      }
+    ]
   }
 };
 
