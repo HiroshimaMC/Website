@@ -1,4 +1,5 @@
 "use client";
+
 import { Component } from "@lib/types";
 import { tw } from "typewind";
 import { MdKeyboardArrowDown } from "react-icons/md";
@@ -9,10 +10,17 @@ import { useSidebarStore } from "@lib/stores/sidebar";
 import { stringToId } from "@lib/utils/string";
 import { useIsDomLoaded } from "@lib/hooks/is-dom-loaded";
 
-export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) => {
+export const SidebarSection: Component<SidebarCategoryProps> = ({ category, user }) => {
   const [isOpen, addState, hasHydrated] = useSidebarStore((state) => [state.isOpen, state.addState, state._hasHydrated]);
   const isDomLoaded = useIsDomLoaded();
   const categoryId = stringToId(category.title);
+
+  const links = category.links.filter((link) => {
+    if (!link.roles) return true;
+    if (!user) return false;
+
+    return link.roles.includes(user.role);
+  });
 
   const toggle = (): void => {
     if (!category.retractable) return;
@@ -59,7 +67,7 @@ export const SidebarSection: Component<SidebarCategoryProps> = ({ category }) =>
           [tw.max_h_full]: !category.retractable
         }
       )}>
-        {category.links.map((link, i) => (
+        {links.map((link, i) => (
           <SidebarLink key={i} link={link} />
         ))}
       </ul>

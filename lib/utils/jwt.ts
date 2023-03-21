@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import { AuthUser } from "@lib/contexts/auth";
+import { WebRole } from "@prisma/client";
 
 export const generateAccessToken = (userId: number): string => {
   return jwt.sign({ userId }, process.env.JWT_ACCESS_SECRET, {
@@ -34,7 +35,8 @@ export const getUser = async(): Promise<AuthUser | null> => {
   return {
     id: 1,
     username: "RomainSav",
-    head: "https://mc-heads.net/avatar/RomainSav"
+    head: "https://mc-heads.net/avatar/RomainSav",
+    role: WebRole.MOD
   };
   // return null;
 };
