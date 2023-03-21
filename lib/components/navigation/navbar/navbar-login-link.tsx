@@ -14,7 +14,7 @@ export const NavbarLoginLink = (): ReactElement => {
   if (user) {
     return (
       <li className={tw.w_full.lg(tw.flex.justify_center)}>
-        <Link href="/dashboard" className={clsx(
+        <Link href="/profile" className={clsx(
           tw.flex.flex_row_reverse.items_center.gap_2.text_neutral_100.text_lg.font_semibold.py_1.px_2.rounded_md.cursor_pointer.w_fit,
           tw.transition_colors.duration_200,
           tw.lg(tw.justify_center.bg_transparent.flex_row),
