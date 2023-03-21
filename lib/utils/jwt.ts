@@ -36,7 +36,7 @@ export const getUser = async(): Promise<AuthUser | null> => {
     id: 1,
     username: "RomainSav",
     head: "https://mc-heads.net/avatar/RomainSav",
-    role: WebRole.MOD
+    role: WebRole.ADMIN
   };
   // return null;
 };
