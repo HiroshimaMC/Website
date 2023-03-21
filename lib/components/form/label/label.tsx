@@ -11,13 +11,11 @@ export const Label: Component<LabelProps> = (props) => {
 
   return (
     <label className={styles} {...others}>
-      <span className={tw.flex.justify_between}>
-        <p className={tw.text_neutral_100.uppercase.font_medium.text_sm}>{label}</p>
-        {error && (
-          <p className={tw.text_primary.uppercase.font_medium.text_sm}>{error}</p>
-        )}
-      </span>
+      <p className={tw.text_neutral_100.font_medium.text_sm}>{label}</p>
       {children}
+      {error && (
+        <p className={tw.text_primary.font_medium.text_sm.mt_1}>{error}</p>
+      )}
     </label>
   );
 };
